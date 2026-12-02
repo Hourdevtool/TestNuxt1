@@ -22,9 +22,19 @@
   --color-brand-text: #FFFFFF;
 
   --color-card: #262873;
+  --color-navy-surface: #262873;
   --color-footer-bg: #161942;
 
   --color-button-primary: #3C55D0;
+
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-destructive: #991b1b;
+  --color-border: #e2e8f0;
+  --color-input: #e5dfdf;
+  --color-ring: #2563eb;
 
   /* Gold Scale (Gold1: #E5C100) */
   --color-gold-50: #fefcf3;

@@ -65,7 +65,9 @@ export default defineNuxtConfig({
         options: {
           prefix: "p",
           darkModeSelector: "system",
-          cssLayer: false,
+          cssLayer: {
+            order: "theme, base, primevue",
+          },
         },
       },
     },
@@ -74,6 +76,10 @@ export default defineNuxtConfig({
     public: {
       PRIMEUI_LICENSE: process.env.NUXT_PUBLIC_PRIMEUI_LICENSE,
     },
+    private: {
+      databaseUrl: process.env.DATABASE_URL,
+      sessionSecret: process.env.SESSION_SECRET,
+    }
   },
   vite: {
     plugins: [tailwindcss()],

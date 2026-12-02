@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import type { ButtonVariant, ButtonSize } from "~/types/Button";
 
 export interface ButtonProps {
@@ -18,8 +18,14 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   type: "button",
 });
 
+const buttonEl = ref<HTMLButtonElement | null>(null);
+defineExpose({
+  focus: () => buttonEl.value?.focus(),
+  el: buttonEl,
+});
+
 const baseStyles =
-  "inline-flex items-center justify-center font-primary font-medium rounded-[10px] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none";
+  "inline-flex shrink-0 items-center justify-center gap-1.5 font-primary font-medium rounded-[10px] border border-transparent transition-all duration-200 cursor-pointer outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 select-none";
 
 const sizeStyles: Record<ButtonSize, string> = {
   default: "w-[145px] h-[37px] text-sm",
@@ -30,19 +36,32 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const variantStyles: Record<ButtonVariant, string> = {
+  default: "bg-brand-yellow text-black hover:brightness-95 active:scale-[0.98]",
   primary: "bg-brand-yellow text-black hover:brightness-95 active:scale-[0.98]",
-  secondary: "bg-button-primary text-brand-text hover:brightness-110 active:scale-[0.98]",
+  secondary:
+    "bg-button-primary text-brand-text hover:brightness-110 active:scale-[0.98]",
   gold: "bg-gold-400 text-black hover:bg-gold-500 active:scale-[0.98]",
-  outline: "bg-transparent text-black border border-current hover:bg-black/5 active:scale-[0.98]",
+  outline:
+    "border-border bg-background text-foreground hover:bg-muted hover:text-foreground active:scale-[0.98]",
+  ghost: "hover:bg-muted hover:text-foreground active:scale-[0.98]",
+  destructive:
+    "bg-destructive text-white hover:bg-destructive/90 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 active:scale-[0.98]",
+  link: "text-brand-blue underline-offset-4 hover:underline",
 };
 
 const computedClass = computed(
-  () => `${baseStyles} ${sizeStyles[props.size]} ${variantStyles[props.variant]} ${props.className}`
+  () =>
+    `${baseStyles} ${sizeStyles[props.size]} ${variantStyles[props.variant]} ${props.className}`
 );
 </script>
 
 <template>
-  <button :type="props.type" :class="computedClass" :disabled="props.disabled">
+  <button
+    ref="buttonEl"
+    :type="props.type"
+    :class="computedClass"
+    :disabled="props.disabled"
+  >
     <slot />
   </button>
 </template>

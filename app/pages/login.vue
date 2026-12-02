@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import AuthShowcasePanel from "~/components/auth/AuthShowcasePanel.vue";
+import LoginForm from "~/components/auth/LoginForm.vue";
+
+useHead({
+  title: "เข้าสู่ระบบ | SFM",
+  meta: [
+    {
+      name: "description",
+      content:
+        "เข้าสู่ระบบจัดการสนามกีฬาชุมชน SFM เพื่อดูตารางสนามว่างและจองสนามได้ในไม่กี่ขั้นตอน",
+    },
+  ],
+});
+</script>
+
+<template>
+  <main class="flex min-h-dvh w-full flex-col bg-brand-blue lg:flex-row lg:bg-white">
+    <AuthShowcasePanel />
+
+    <section
+      aria-label="ฟอร์มเข้าสู่ระบบ"
+      class="relative z-10 -mt-7 flex flex-1 flex-col items-center justify-start rounded-t-[28px] bg-white px-6 pt-8 pb-12 shadow-[0_-10px_30px_rgba(15,23,42,0.12)] sm:px-10 sm:pt-10 lg:mt-0 lg:justify-center lg:rounded-none lg:px-14 lg:py-24 lg:shadow-none xl:px-20"
+    >
+      <LoginForm />
+    </section>
+  </main>
+</template>
