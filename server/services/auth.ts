@@ -132,7 +132,7 @@ export async function loginUser(
     .limit(1);
 
   // 4. เช็ครหัสผ่าน
-  const isPasswordValid = await verifyPassword(
+  const isPasswordValid = await  (
     input.password,
     user ? user.password : DUMMY_HASH
   );
